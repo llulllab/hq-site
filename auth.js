@@ -28,7 +28,15 @@
 
   // client-side mirror of the gate's cost logic (display only; server is authoritative)
   function estTokens(t) { return Math.ceil((t ? t.length : 0) / 4); }
-  function estCredits(panel, text) { var b = Math.max(1, Math.ceil(estTokens(text) / 10000)); return panel === "chamber" ? b * 2 : b; }
+  function estCredits(panel, text) { return Math.max(1, Math.ceil(estTokens(text) / 10000)); }   // one credit per 10k tokens, every tool (2026-12-14)
+  // 2026-12-14: each tool on its own plan; trial credits run only RJE and Tetrad. The credits this account can spend on a tool:
+  var TOOL_PLANS = { rje: 1, tetrad: 1, chamber: 1 }, TRIAL_TOOLS = { rje: 1, tetrad: 1 };
+  var PLAN_LABEL = { rje: "RJE plan", tetrad: "Tetrad plan", chamber: "The Chamber plan", solo: "Solo", pro: "Pro", enterprise: "Enterprise" };
+  function usableCredits(tool) {
+    var a = HQ.account; if (!a || !a.buckets) return 0;
+    var p = a.plan, sub = TOOL_PLANS[p] ? p === tool : (p !== "trial" && (tool !== "chamber" || !!(a.features && a.features.chamber)));
+    return (TRIAL_TOOLS[tool] ? (a.buckets.trial || 0) : 0) + (sub ? (a.buckets.subscription || 0) : 0) + ((sub || TRIAL_TOOLS[tool]) ? (a.buckets.topup || 0) : 0);
+  }
 
   function api(path, opts) {
     opts = opts || {};
@@ -42,6 +50,7 @@
   var HQ = {
     API: API, account: null,
     estCredits: estCredits,
+    usableCredits: usableCredits,
     onChange: function (cb) { listeners.push(cb); if (this._loaded) cb(this.account); },
     async refresh() {
       try {
@@ -238,7 +247,7 @@
     if (!a) { host.innerHTML = '<button id="hq-signin">Sign in</button>'; host.querySelector("#hq-signin").addEventListener("click", function () { openModal(); }); return; }
     var plan = a.plan === "trial" ? "trial" : a.plan;
     host.innerHTML = '<span class="em">' + esc(a.email) + '</span><span class="cr">' + a.credits + ' cr</span>' +
-      (a.plan === "pro" ? "" : '<button class="primary" id="hq-up">Upgrade</button>') +
+      (a.plan === "trial" ? '<button class="primary" id="hq-up">Plans</button>' : '<span class="cr">' + esc(PLAN_LABEL[a.plan] || a.plan) + '</span>') +
       (a.manageable ? '<button id="hq-manage">Manage</button>' : "") +
       '<button id="hq-out">Sign out</button>';
     if (host.querySelector("#hq-up")) host.querySelector("#hq-up").addEventListener("click", function () { location.href = "/#pricing"; });

@@ -10,10 +10,10 @@
 <meta property="og:url" content="https://h-q.io/">
 <meta property="og:site_name" content="HQ">
 <meta property="og:title" content="The horizontal model for structured deliberation.">
-<meta property="og:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, one account. Built for professional use.">
+<meta property="og:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, each on its own plan. Built for professional use.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The horizontal model for structured deliberation.">
-<meta name="twitter:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, one account. Built for professional use.">
+<meta name="twitter:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, each on its own plan. Built for professional use.">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%2308090B"/><path d="M4 8h13M4 13h13M4 19h13M4 24h13" stroke="%238A8F98" stroke-width="2"/><rect x="21" y="8" width="7" height="18" fill="%23FBF7EF"/></svg>'>
 <link rel="stylesheet" href="/fonts/gf-ba1a38a7.css">
 <style>
@@ -131,7 +131,7 @@
   .billtoggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:26px}
   .billtoggle button{background:none;border:none;color:var(--muted);font-family:var(--sans);font-size:.82rem;padding:9px 18px;cursor:pointer}
   .billtoggle button.on{background:var(--hi-soft);color:var(--fg)}
-  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
   @media(max-width:820px){.pgrid{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.pgrid{grid-template-columns:1fr}}
   .ptier{background:var(--bg);padding:28px 24px;display:flex;flex-direction:column}
@@ -255,13 +255,13 @@
         <div class="use"><b>Use when</b> you are about to rely on a claim, a design, or a decision and a wrong one is expensive.</div>
         <div class="go">Open Tetrad &rarr;</div>
       </a>
-      <a class="card" href="/gresol">
+      <a class="card" href="https://gresol.dev">
         <div class="situ">Attack it before an adversary does</div>
         <h3>Gresol</h3>
         <div class="type">Adversarial red-team</div>
         <p>Put code, a product, a page, or a contract in the crucible. A red-team panel attacks it the way a real adversary would and shows you exactly how it breaks, ranked by severity. Good-faith adversarial analysis, not an authorized penetration test.</p>
         <div class="use"><b>Use when</b> something is about to face the public or an attacker and must hold.</div>
-        <div class="go">Open Gresol &rarr;</div>
+        <div class="go">Gresol at gresol.dev &rarr;</div>
       </a>
       <a class="card" href="/chamber">
         <div class="situ">See how the best minds read it</div>
@@ -326,36 +326,40 @@
   <!-- PRICING -->
   <section id="pricing">
     <div class="label sec-label">Pricing</div>
-    <p class="pintro">One subscription covers all four tools. A run costs one credit; The Chamber, a deeper deliberation, costs two. Large inputs use proportionally more. Start free, no card.</p>
+    <p class="pintro">Each tool is sold on its own, by the month. A run costs one credit for every 10,000 tokens of material you submit. Start free, no card.</p>
     <p class="pro-line">HQ is sold for professional use: solo founders, teams, and organisations.</p>
-    <div class="billtoggle" id="billtoggle">
-      <button data-int="monthly" class="on">Monthly</button>
-      <button data-int="annual">Annual &middot; 2 months free</button>
-    </div>
     <div class="pgrid">
       <div class="ptier">
         <div class="pname">Trial</div>
         <div class="ptag">Free, no card</div>
         <div class="price">&euro;0</div>
         <div class="billed">3 runs, one time</div>
-        <ul><li>RJE, Tetrad, Gresol</li><li>Up to 8k tokens / run</li><li>On-screen report</li></ul>
+        <ul><li>RJE and Tetrad</li><li>Up to 8k tokens / run</li><li>On-screen report</li></ul>
         <button class="pbtn ghost" id="p-trial">Start free</button>
       </div>
       <div class="ptier">
-        <div class="pname">Solo</div>
-        <div class="ptag">For one builder</div>
-        <div class="price">&euro;<span id="solo-price">20</span><small>/mo</small></div>
-        <div class="billed" id="solo-billed">per month</div>
-        <ul><li>20 credits / month</li><li>All four tools</li><li>Up to 30k tokens / run</li><li>Email support</li></ul>
-        <button class="pbtn" id="p-solo">Choose Solo</button>
+        <div class="pname">RJE</div>
+        <div class="ptag">Ethical deliberation, EU-resident</div>
+        <div class="price">&euro;5<small>/mo</small></div>
+        <div class="billed">per month</div>
+        <ul><li>10 credits / month</li><li>Up to 30k tokens / run</li><li>Processed and hosted in the EU</li></ul>
+        <button class="pbtn" id="p-rje">Choose RJE</button>
+      </div>
+      <div class="ptier">
+        <div class="pname">Tetrad</div>
+        <div class="ptag">Falsification</div>
+        <div class="price">&euro;5<small>/mo</small></div>
+        <div class="billed">per month</div>
+        <ul><li>5 credits / month</li><li>Up to 30k tokens / run</li></ul>
+        <button class="pbtn" id="p-tetrad">Choose Tetrad</button>
       </div>
       <div class="ptier feat">
-        <div class="pname">Pro</div>
-        <div class="ptag">For a team</div>
-        <div class="price">&euro;<span id="pro-price">70</span><small>/mo</small></div>
-        <div class="billed" id="pro-billed">per month</div>
-        <ul><li>100 credits / month</li><li>Up to 60k tokens / run</li><li>5 runs in parallel</li><li>Priority support</li></ul>
-        <button class="pbtn" id="p-pro">Choose Pro</button>
+        <div class="pname">ACI: The Chamber</div>
+        <div class="ptag">Collective reasoning</div>
+        <div class="price">&euro;20<small>/mo</small></div>
+        <div class="billed">per month</div>
+        <ul><li>10 credits / month</li><li>Up to 30k tokens / run</li></ul>
+        <button class="pbtn" id="p-chamber">Choose The Chamber</button>
       </div>
       <div class="ptier">
         <div class="pname">Enterprise</div>
@@ -368,7 +372,8 @@
     </div>
     <label class="tosaccept"><input type="checkbox" id="hq-tos"><span>I have read and accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, and I request that the service begin immediately.</span></label>
     <p class="tosmsg" id="hq-tos-msg"></p>
-    <p class="pnote">Credits from a subscription reset each month and do not roll over; purchased top-up credits never expire. RJE is processed and hosted in the EU; the other three run on a global panel. Nothing you submit is used for training. You can delete a job and its content at any time.</p>
+    <p class="pnote">Credits renew each month and do not roll over. An account holds one tool plan at a time; to change tool, write to <a href="mailto:contact@llulllab.com">contact@llulllab.com</a>. RJE is processed and hosted in the EU; Tetrad and ACI: The Chamber run on a global panel. Nothing you submit is used for training. You can delete a job and its content at any time.</p>
+    <p class="pnote">Gresol, the adversarial red-team, has its own home at <a href="https://gresol.dev">gresol.dev</a>: a free site check and Gresol Enterprise.</p>
   </section>
 
 </main>
@@ -382,29 +387,11 @@
 <script src="/auth.js"></script>
 <script>
 (function(){
-  var interval = "monthly";
-  var PRICES = { solo:{monthly:20, annual:17, annualTotal:"200"}, pro:{monthly:70, annual:58, annualTotal:"700"} };
-  function apply(){
-    document.getElementById("solo-price").textContent = PRICES.solo[interval];
-    document.getElementById("pro-price").textContent  = PRICES.pro[interval];
-    var sb = document.getElementById("solo-billed"), pb = document.getElementById("pro-billed");
-    if (interval==="annual"){ sb.textContent = "per month, billed annually (€"+PRICES.solo.annualTotal+")"; pb.textContent = "per month, billed annually (€"+PRICES.pro.annualTotal+")"; }
-    else { sb.textContent = "per month"; pb.textContent = "per month"; }
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("#billtoggle button"), function(b){
-    b.addEventListener("click", function(){
-      interval = b.dataset.int;
-      Array.prototype.forEach.call(document.querySelectorAll("#billtoggle button"), function(x){ x.classList.toggle("on", x===b); });
-      apply();
-    });
-  });
-  apply();
-  function startTrial(){ if(window.HQ){ HQ.account ? (location.href="/chamber") : HQ.promptSignin("Enter your email for 3 free runs. No card."); } }
+  function startTrial(){ if(window.HQ){ HQ.account ? (location.href="/tetrad") : HQ.promptSignin("Enter your email for 3 free runs. No card."); } }
   document.getElementById("p-trial").addEventListener("click", startTrial);
   document.getElementById("cta-trial").addEventListener("click", startTrial);
   function tosOk(){ var b=document.getElementById("hq-tos"), m=document.getElementById("hq-tos-msg"); if(b&&b.checked){ m.textContent=""; return true; } m.textContent="Please accept the Terms of Service to continue."; return false; }
-  document.getElementById("p-solo").addEventListener("click", function(){ if(!tosOk())return; if(window.HQ) HQ.checkout("solo", interval); });
-  document.getElementById("p-pro").addEventListener("click", function(){ if(!tosOk())return; if(window.HQ) HQ.checkout("pro", interval); });
+  ["rje", "tetrad", "chamber"].forEach(function(t){ document.getElementById("p-" + t).addEventListener("click", function(){ if(!tosOk())return; if(window.HQ) HQ.checkout(t, "monthly"); }); });   // 2026-12-14: one plan per tool, monthly
 })();
 </script>
 </body>
