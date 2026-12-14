@@ -206,7 +206,7 @@ function refreshHint(){
   const text = el("artifact").value + " " + el("context").value;
   const cost = window.HQ ? HQ.estCredits(id, text) : 1;
   const base = "A deliberation takes one to three minutes.";
-  if (!acc){ el("costhint").textContent = base + " Sign in for 3 free runs."; return; }
+  if (!acc){ el("costhint").textContent = base + (id === "chamber" ? " Sign in to subscribe to its plan." : " Sign in for one free run a day."); return; }
   const has = (window.HQ && HQ.usableCredits) ? HQ.usableCredits(id) : acc.credits;   // the credits this tool may use (2026-12-14)
   el("costhint").textContent = "This run costs " + cost + " credit" + (cost>1?"s":"") + ". You have " + has + ".";
 }
@@ -236,7 +236,7 @@ el("file").addEventListener("change", (e) => {
 
 function gateMessage(status, j){
   if (status===401) return "Sign in to run a deliberation.";
-  if (status===402) return "You are out of credits for this tool. See the plan below.";
+  if (status===402) return (window.HQ && HQ.account && HQ.account.plan === "trial") ? "Your free run for today is used. It comes back at 00:00 UTC, or see the plan below." : "You are out of credits for this tool. See the plan below.";
   if (status===413) return "This input is too large for your plan (limit "+(j.tokenCap||"")+" tokens). Shorten it or upgrade.";
   if (status===429) return (j && j.error==="daily_capacity" && j.message) ? j.message : "You already have a deliberation running. Wait for it to finish.";
   if (j && j.error==="chamber_requires_paid_plan") return "The Chamber is available on its own plan. See the plan below.";
@@ -247,7 +247,7 @@ function gateMessage(status, j){
 async function run(){
   const artifact = el("artifact").value.trim();
   if (!artifact){ el("artifact").focus(); return; }
-  if (!window.HQ || !HQ.account){ HQ.promptSignin("Sign in to run a deliberation. You get 3 free runs, no card."); return; }
+  if (!window.HQ || !HQ.account){ HQ.promptSignin(id === "chamber" ? "Sign in to run a deliberation. The Chamber is on its own plan." : "Sign in to run a deliberation. You get one free run a day, no card."); return; }
   const idemKey = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now())+Math.random();
   el("go").disabled = true; el("input-sec").style.display="none";
   el("stepper").classList.add("on"); el("err").style.display="none";

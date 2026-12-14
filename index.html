@@ -317,7 +317,7 @@
     <div class="label sec-label">What happens to what you submit</div>
     <div class="trust">
       <div><h4>Not used for training</h4><p>Your submissions are used to produce your report and nothing else. They are not used to train any model.</p></div>
-      <div><h4>Where it runs</h4><p>RJE is processed and hosted in the EU. The other three tools run on a global panel; you are told before you submit, and you decide.</p></div>
+      <div><h4>Where it runs</h4><p>RJE is processed and hosted in the EU. Tetrad and ACI: The Chamber run on a global panel; you are told before you submit, and you decide.</p></div>
       <div><h4>Retention you control</h4><p>A report has a result link you can return to. You can delete a report and its content at any time.</p></div>
       <div><h4>Don't paste secrets you can't share</h4><p>Treat a submission like sending a document to an outside reviewer. For code and red-team runs, leave out live credentials.</p></div>
     </div>
@@ -333,7 +333,7 @@
         <div class="pname">Trial</div>
         <div class="ptag">Free, no card</div>
         <div class="price">&euro;0</div>
-        <div class="billed">3 runs, one time</div>
+        <div class="billed">1 run a day</div>
         <ul><li>RJE and Tetrad</li><li>Up to 8k tokens / run</li><li>On-screen report</li></ul>
         <button class="pbtn ghost" id="p-trial">Start free</button>
       </div>
@@ -387,7 +387,7 @@
 <script src="/auth.js"></script>
 <script>
 (function(){
-  function startTrial(){ if(window.HQ){ HQ.account ? (location.href="/tetrad") : HQ.promptSignin("Enter your email for 3 free runs. No card."); } }
+  function startTrial(){ if(window.HQ){ HQ.account ? (location.href="/tetrad") : HQ.promptSignin("Enter your email for one free run a day. No card."); } }
   document.getElementById("p-trial").addEventListener("click", startTrial);
   document.getElementById("cta-trial").addEventListener("click", startTrial);
   function tosOk(){ var b=document.getElementById("hq-tos"), m=document.getElementById("hq-tos-msg"); if(b&&b.checked){ m.textContent=""; return true; } m.textContent="Please accept the Terms of Service to continue."; return false; }
