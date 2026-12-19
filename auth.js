@@ -247,10 +247,9 @@
     if (!a) { host.innerHTML = '<button id="hq-signin">Sign in</button>'; host.querySelector("#hq-signin").addEventListener("click", function () { openModal(); }); return; }
     var plan = a.plan === "trial" ? "trial" : a.plan;
     host.innerHTML = '<span class="em">' + esc(a.email) + '</span><span class="cr">' + a.credits + ' cr</span>' +
-      (a.plan === "trial" ? '<button class="primary" id="hq-up">Plans</button>' : '<span class="cr">' + esc(PLAN_LABEL[a.plan] || a.plan) + '</span>') +
+      (a.plan === "trial" ? "" : '<span class="cr">' + esc(PLAN_LABEL[a.plan] || a.plan) + '</span>') +
       (a.manageable ? '<button id="hq-manage">Manage</button>' : "") +
       '<button id="hq-out">Sign out</button>';
-    if (host.querySelector("#hq-up")) host.querySelector("#hq-up").addEventListener("click", function () { location.href = "/#pricing"; });
     if (host.querySelector("#hq-manage")) host.querySelector("#hq-manage").addEventListener("click", function () { HQ.portal(); });
     host.querySelector("#hq-out").addEventListener("click", function () { HQ.signout(); });
   }

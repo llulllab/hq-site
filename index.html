@@ -10,10 +10,10 @@
 <meta property="og:url" content="https://h-q.io/">
 <meta property="og:site_name" content="HQ">
 <meta property="og:title" content="The horizontal model for structured deliberation.">
-<meta property="og:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, each on its own plan. Built for professional use.">
+<meta property="og:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools. Built for professional use.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The horizontal model for structured deliberation.">
-<meta name="twitter:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools, each on its own plan. Built for professional use.">
+<meta name="twitter:description" content="H4 runs independent deliberations in parallel and returns one written report in minutes. Four tools. Built for professional use.">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%2308090B"/><path d="M4 8h13M4 13h13M4 19h13M4 24h13" stroke="%238A8F98" stroke-width="2"/><rect x="21" y="8" width="7" height="18" fill="%23FBF7EF"/></svg>'>
 <link rel="stylesheet" href="/fonts/gf-ba1a38a7.css">
 <style>
@@ -170,7 +170,7 @@
     <div class="brand">H<span>Q</span></div>
     <div style="display:flex;align-items:center;gap:6px">
       <nav class="navlinks">
-        <a href="#method">Method</a><a href="#tools">Tools</a><a href="#sample">Report</a><a href="#pricing">Pricing</a>
+        <a href="#method">Method</a><a href="#tools">Tools</a><a href="#sample">Report</a><a href="#pricing">Access</a>
       </nav>
       <span id="hq-acct" style="margin-left:22px"></span>
     </div>
@@ -323,56 +323,22 @@
     </div>
   </section>
 
-  <!-- PRICING -->
+  <!-- ACCESS -->
   <section id="pricing">
-    <div class="label sec-label">Pricing</div>
-    <p class="pintro">Each tool is sold on its own, by the month. A run costs one credit for every 10,000 tokens of material you submit. Start free, no card.</p>
-    <p class="pro-line">HQ is sold for professional use: solo founders, teams, and organisations.</p>
-    <div class="pgrid">
+    <div class="label sec-label">Access</div>
+    <p class="pintro">Try HQ free: one run a day with RJE or Tetrad. No card.</p>
+    <p class="pro-line">New subscriptions are closed for now.</p>
+    <div class="pgrid" style="max-width:340px;grid-template-columns:1fr">
       <div class="ptier">
         <div class="pname">Trial</div>
-        <div class="ptag">Free, no card</div>
-        <div class="price">&euro;0</div>
+        <div class="ptag">No card</div>
+        <div class="price">Free</div>
         <div class="billed">1 run a day</div>
         <ul><li>RJE and Tetrad</li><li>Up to 8k tokens / run</li><li>On-screen report</li></ul>
         <button class="pbtn ghost" id="p-trial">Start free</button>
       </div>
-      <div class="ptier">
-        <div class="pname">RJE</div>
-        <div class="ptag">Ethical deliberation, EU-resident</div>
-        <div class="price">&euro;5<small>/mo</small></div>
-        <div class="billed">per month</div>
-        <ul><li>10 credits / month</li><li>Up to 30k tokens / run</li><li>Processed and hosted in the EU</li></ul>
-        <button class="pbtn" id="p-rje">Choose RJE</button>
-      </div>
-      <div class="ptier">
-        <div class="pname">Tetrad</div>
-        <div class="ptag">Falsification</div>
-        <div class="price">&euro;5<small>/mo</small></div>
-        <div class="billed">per month</div>
-        <ul><li>5 credits / month</li><li>Up to 30k tokens / run</li></ul>
-        <button class="pbtn" id="p-tetrad">Choose Tetrad</button>
-      </div>
-      <div class="ptier feat">
-        <div class="pname">ACI: The Chamber</div>
-        <div class="ptag">Collective reasoning</div>
-        <div class="price">&euro;20<small>/mo</small></div>
-        <div class="billed">per month</div>
-        <ul><li>10 credits / month</li><li>Up to 30k tokens / run</li></ul>
-        <button class="pbtn" id="p-chamber">Choose The Chamber</button>
-      </div>
-      <div class="ptier">
-        <div class="pname">Enterprise</div>
-        <div class="ptag">From &euro;12k / year</div>
-        <div class="price">Custom</div>
-        <div class="billed">volume &amp; deployment</div>
-        <ul><li>SSO / SAML, SLA</li><li>EU-dedicated or on-prem</li><li>Custom knowledge base</li></ul>
-        <a class="pbtn ghost" href="mailto:contact@llulllab.com?subject=HQ%20Enterprise">Contact us</a>
-      </div>
     </div>
-    <label class="tosaccept"><input type="checkbox" id="hq-tos"><span>I have read and accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, and I request that the service begin immediately.</span></label>
-    <p class="tosmsg" id="hq-tos-msg"></p>
-    <p class="pnote">Credits renew each month and do not roll over. An account holds one tool plan at a time; to change tool, write to <a href="mailto:contact@llulllab.com">contact@llulllab.com</a>. RJE is processed and hosted in the EU; Tetrad and ACI: The Chamber run on a global panel. Nothing you submit is used for training. You can delete a job and its content at any time.</p>
+    <p class="pnote">RJE is processed and hosted in the EU; Tetrad runs on a global panel. ACI: The Chamber is closed to new accounts for now. Nothing you submit is used for training. You can delete a job and its content at any time.</p>
     <p class="pnote">Gresol, the adversarial red-team, has its own home at <a href="https://gresol.dev">gresol.dev</a>: a free site check and Gresol Enterprise.</p>
   </section>
 
@@ -390,8 +356,6 @@
   function startTrial(){ if(window.HQ){ HQ.account ? (location.href="/tetrad") : HQ.promptSignin("Enter your email for one free run a day. No card."); } }
   document.getElementById("p-trial").addEventListener("click", startTrial);
   document.getElementById("cta-trial").addEventListener("click", startTrial);
-  function tosOk(){ var b=document.getElementById("hq-tos"), m=document.getElementById("hq-tos-msg"); if(b&&b.checked){ m.textContent=""; return true; } m.textContent="Please accept the Terms of Service to continue."; return false; }
-  ["rje", "tetrad", "chamber"].forEach(function(t){ document.getElementById("p-" + t).addEventListener("click", function(){ if(!tosOk())return; if(window.HQ) HQ.checkout(t, "monthly"); }); });   // 2026-12-14: one plan per tool, monthly
 })();
 </script>
 </body>
